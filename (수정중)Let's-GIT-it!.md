@@ -330,7 +330,7 @@ readme.md를 열어서 수정한 뒤 저장할때 주의사항
 ## 개념 잡기!  
 
 ### Tracked / Untracked  
-''' >Working directory(깃이 관리하고 있는 디렉토리.git init 햇던 작업 디렉토리를 의미) '''
+``` >Working directory(깃이 관리하고 있는 디렉토리.git init 햇던 작업 디렉토리를 의미) ```
 
 </body>
 </html>
