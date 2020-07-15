@@ -2,7 +2,6 @@
 <body>
 
 # Distribute Version Control 'GIT'
-
 ## ref. site is :  
 > https://www.youtube.com/watch?v=JZJQ4_8XoPM&t=7s  
 > https://readystory.tistory.com/146?category=786243
@@ -10,7 +9,9 @@
 ## Git 기본 명령어(Command)
 
 + 저장소 생성 :
->git init  
+```
+>git init
+```  
 :아무곳에나 init을 해줘선 안된다. submodule로 인식되기 때문.  
 clone으로 최상위 폴더가 자동 init되어 있다면 이 명령어는 잘안쓰게된다.  
 
