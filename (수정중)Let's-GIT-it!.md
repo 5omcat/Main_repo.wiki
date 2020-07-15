@@ -231,31 +231,39 @@ ex)cd ..
 ***
 
 ## 무작정 따라해보기
-준비된 셋팅 : 먼저 깃허브 프로젝트 원본 페이지에 master브랜치와 develop브랜치를 셋팅해준다.  
-push(merge)권한은 관리자 1인만 갖고 나머지 팀원은 fork 및 pull request를 이용한다.  
+> 준비된 셋팅 : 먼저 깃허브 프로젝트 원본 페이지에 master브랜치와 developer브랜치를 셋팅해준다.  
+
+> 사용할 구조 : push(merge)권한은 관리자 1인만 갖고 나머지 팀원은 fork 및 pull request를 이용한다.  
 
 
-각 팀원은 깃허브의 팀 페이지에 접속해 프로젝트 메인 repo에 master브랜치와 develop브랜치를 만들어준다.  
-메인 repo
+각 팀원은 깃허브의 팀 페이지에 접속해 프로젝트를 fork한다. fork하면 팀 그룹의 TeamA/PjtPos01이라는 repo루트처럼 개인용으로 복사된 repo를 갖게된다.  
+ex)Hoenir/PjtPos01이라는 repo가 생긴다. 이 개인 repo에 들어가서 code탭의 초록색 버튼 code를 눌러 url를 clone한다.  
+깃허브 개인 repo는 각자 본인에게 push권한이 있다. fork한 repo에는 디폴트인 master브랜치와 미리 만들어놓은 developer브랜치가 있다.  
+이제 로컬로 셋팅을 준비한다.  
+
 
 ```
 git config --global user.name "Hoenir_Kim"  
-git config --global user.email "hoenir92@naver.com"  
+git config --global user.email "hoenir92@naver.com"
 //깃허브 계정을 연결. 
 
 
 mkdir myFolder  
-//myFolder라는 디렉토리를 만들어주고  
+//프로젝트 디렉토리를 담을 MyFolder라는 폴더를 만들어주고  
 cd myFolder  
-//방금 만든 myFolder 디렉토리로 이동한다  
+//방금 만든 myFolder 디렉토리로 이동.  
 git clone https://github.com/Hoenir-Kim/pjtlearn.git  
-//내가 포크해둔 레파지토리를 개인 repo에서 url을 clone해서 위처럼 코드에 넣는다.   
-//그럼 이제 myFolder에 repo 사본이 통째로 들어가 있다. pjtlearn 폴더가 생겨있음.  
+//포크해서 가져온 개인 repo의 clone url을 위처럼 코드에 넣는다.   
+//그럼 이제 myFolder에 repo 사본이 통째로 들어가 있다. (여기 clone에선 pjtlearn 폴더가 생김).  
 cd pjtlearn
 //클론해온 프로젝트 디렉토리로 이동한다.
 git status
 //하위 파일들도 들어와 있는 것을 확인할수있다.  
-git 
+git checkout developer
+대개 developer브랜치로 개발한다.  이후 검증이 끝나면 master브랜치로 merge.  
+git remote add upstream https://github.com/Hoenir-Kim/AwayFarm.git  
+upsteam이라는 이름으로 다른 저장소
+
 
 ```
 
@@ -509,7 +517,7 @@ clone해서 가져온 모든 파일의 상태는 Tracked이고 unmodified.
 
 + 최초에 clone해서 repo 사본을 가져왔다면, 기본 remote(원격 저장소)가 origin이라는 이름으로 clone url로 설정되있다.  
 
-
++ 흔히 보이는 origin/master는 저장소명/브랜치명을 뜻한다. 
 
 통상적인 프로세스 구조는 깃허브 Main repo에 master,develop branch를 두고,  
 관리자 외에는 push권한을 모두 제한해둔다. >> fork와 pull request 이용  
