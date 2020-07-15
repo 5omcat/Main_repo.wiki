@@ -24,7 +24,7 @@ clone으로 최상위 폴더가 자동 init되어 있다면 이 명령어는 잘
 >git status
 
 + 연결된(remote) 깃허브로 파일 보냄
->git push
+>git push [remote 이름] [브랜치 이름]  
 
 + commit한 기록들을 조회
 >git log
@@ -63,7 +63,7 @@ ex)git push origin :pikachu1
 
 + 깃허브에 브랜치 만들기  
 step1)git checkout -b [브랜치명] 또는 git branch [브랜치명]  
-ex)git checkout -b bn01  
+ex1)git checkout -b bn01  
 ex2)git branch bn01  
 :checkout방식으로 만들면 생성과 동시에 시점이동이 된다.  
 깃에서 로컬 브랜치를 새로 만들어준다(이후에 깃허브에서 만들 브랜치명이 로컬 브랜치 이름을 따른다)  
@@ -160,7 +160,7 @@ ex)cd ..
 
 ***
 
-## 그냥 막 따라해보기
+## 무작정 따라해보기
 
 ```
 git config --global user.name "Hoenir_Kim"  
@@ -170,8 +170,6 @@ mkdir ttpjt01
 //ttpjt01이라는 디렉토리 폴더를 만들어주고  
 cd ttpjt01  
 //ttpjt01 폴더로 이동시킵니다  
-git init  
-//해당 폴더를 git의 관리를 받도록 초기화해줍니다.  
 git clone https://github.com/Hoenir-Kim/pjtlearn.git  
 //내가 포크해둔 레파지토리를 clone해서 url을 위처럼 붙여넣습니다.  
 //그럼 이제
@@ -436,6 +434,8 @@ clone해서 가져온 모든 파일의 상태는 Tracked이고 unmodified 입니
 
 일단 파일명을 한글로 하면 안됨.  파일을 저장할때 utf-8로 인코딩처리해도 파일 인식할 때 파일명 자체에서 외계어를 만나게됩니다.  
 
+branch는 global이다.  
+
 cd로 위치를 이동해서 원하는 위치에 clone하면 해당 위치(디렉토리)에 repo 사본이 생기고,  
 repo 사본은 자동 git init처리가 되어있습니다.(*cd로 들어온 현재 디렉토리는 init처리가 안된상태.git status 등 명령어 불가)  
 (즉, repo 사본 디렉토리에 들어가서 git status 등이 가능). git init처리가 안된 아무폴더에나 clone 받을 수 있다는 말도 됩니다.  
@@ -447,6 +447,10 @@ push할 대상이 속한 디렉토리로 들어가서 push해야함. remote가 b
 git remote -v 커맨드를 쳐봣을때 현재 디렉토리의 remote 연결정보가 나오는데, 안나오면 없는것.  
 해당 디렉토리를 push하고 싶다면, remote 연결을 추가해줘야함.  
 git 
+
+통상적인 프로세스 구조는 깃허브 Main repo에 master,develop branch를 두고,  
+관리자 외에는 push권한을 모두 제한해둔다. >> fork와 pull request 이용  
+fork해서 가져간
 
 ### 기본 메시지 정복  
 ```  
