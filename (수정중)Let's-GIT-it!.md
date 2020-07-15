@@ -10,7 +10,9 @@
 ## Git 기본 명령어(Command)
 
 + 저장소 생성 :
->git init
+>git init  
+:아무곳에나 init을 해줘선 안된다. submodule로 인식되기 때문.  
+clone으로 최상위 폴더가 자동 init되어 있다면 이 명령어는 잘안쓰게된다.  
 
 + 저장소에 파일 추가 :
 >git add <filename>
