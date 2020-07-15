@@ -61,6 +61,12 @@ commit된 내용들까지 확인가능.
 ***
 ## 그외 기본 커맨드
 
+
++ 디렉토리에 들어있는 파일들 조회
+dir  
+ls  
+:dir은 directory를 의미 / ls는 list를 의미  
+
 + 디렉토리를 만들기
 mkdir [디렉토리 이름]
 >ex) mkdir myfolder
