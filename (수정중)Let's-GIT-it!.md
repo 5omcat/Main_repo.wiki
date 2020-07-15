@@ -12,15 +12,52 @@
 저장소에 파일 추가 :
 >>git add <filename>
 
-***
-
 저장소에 변경 내용 반영 :
 >>git commit
 
 저장소 상태 확인 :
 >>git status
---------------------------------------------
 
+연결된(remote) 깃허브로 파일 보냄
+>>git push
+
+commit한 기록들을 조회
+>>git log
+
+브랜치 조회
+>>git branch
+:*가 붙은 브랜치가 현재 선택되어있는 브랜치.
+
+브랜치 생성
+>>branch [브랜치 이름]
+ex)branch pikachu1
+:pikachu1이라는 브랜치가 만들어짐. git branch로 조회가능.
+
+브랜치 시점 변경
+>>git checkout
+ex)git branch pikachu1
+>>pikachu1 브랜치로 현재 선택된 브랜치가 바뀜. Switched to branch 'pikachu1'이라고 나온다.
+git branch를 통해 *가 pikachu1 에 붙어있는것을 확인할 수 있다.
+
+***
+그외 기본 커맨드
+
+*mkdir [디렉토리 이름]
+ex) mkdir myfolder
+:디렉토리를 만듬
+
+*cd [디렉토리 이름]
+ex1)cd myfolder
+:myfolder 디렉토리로 이동
+
+ex2)cd ..
+:현 위치의 디렉토리에서 한 단계 상위 디렉토리로 이동 
+
+*
+
+
+***
+***
 ##repository생성
 
 #상태 확인
