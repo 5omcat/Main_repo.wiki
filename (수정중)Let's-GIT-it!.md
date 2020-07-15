@@ -4,15 +4,18 @@
 ## ref. site is : (1~7강으로 구성)
 >> https://www.youtube.com/watch?v=JZJQ4_8XoPM&t=7s
 
-# Git 기본 명령어
+# Git 기본 명령어(Command)
 
-저장소 생성
+저장소 생성 : 
 git init
-저장소에 파일 추가
+
+저장소에 파일 추가 :
 git add <filename>
-저장소에 변경 내용 반영
+
+저장소에 변경 내용 반영 :
 git commit
-저장소 상태 확인 
+
+저장소 상태 확인 :
 git status
 
 #repository생성
