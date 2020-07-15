@@ -72,8 +72,13 @@ ex1)cd myfolder
 :myfolder 디렉토리로 이동.
 
 + 상위 위치로 이동
-ex)cd ..
++ cd ..  
+ex)cd ..  
 :현 위치의 디렉토리에서 한 단계 상위 디렉토리로 이동 
+
+자동완성  
++ Tap  
+:Tap키를 누르면 키워드 자동완성.  
 
 ***
 
@@ -346,6 +351,16 @@ Git add로 Stage area로 보내져 Git이 인지하고 있는 파일이거나
 add되지도, 기존에 commit되지도 않은 파일.  
 즉, Git이 인지하지 못하고 있는(관리하지 않는)  파일입니다.  
 
+clone해서 가져온 모든 파일의 상태는 Tracked이고 unmodified 입니다.
+
+
+### 아무말
+
+cd로 위치를 이동해서 원하는 위치에 clone하면 해당 위치(디렉토리)에 repo 사본이 생기고,  
+repo 사본은 자동 git init처리가 되어있습니다.(*cd로 들어온 현재 디렉토리는 init처리가 안된상태.git status 등 명령어 불가)  
+(즉, repo 사본 디렉토리에 들어가서 git status 등이 가능). git init처리가 안된 아무폴더에나 clone 받을 수 있다는 말도 됩니다.  
+
+git add 또는 commit은 commit할 대상파일이 들어있는 디렉토리로 접속(cd)해야 가능합니다.
 
 </body>
 </html>
