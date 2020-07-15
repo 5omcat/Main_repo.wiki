@@ -10,98 +10,143 @@
 
 + 저장소 생성 :
 ```
->git init
+git init
 ```  
 :아무곳에나 init을 해줘선 안된다. submodule로 인식되기 때문.  
 clone으로 최상위 폴더가 자동 init되어 있다면 이 명령어는 잘안쓰게된다.  
 
 + 저장소에 파일 추가 :
->git add <filename>
+```  
+git add <filename>
+```  
 
 + 저장소에 변경 내용 반영 :
->git commit
+```  
+git commit
+```  
 
 + 저장소 상태 확인 :  
+```  
 >git status
 
+```  
 + 연결된(remote) 깃허브로 파일 보냄
+```  
 >git push [remote 이름] [브랜치 이름]  
+```  
 
 + commit한 기록들을 조회
+```  
 >git log
+```  
 
 + 브랜치 조회
+
+```
 >git branch  
+```  
 :*가 붙은 브랜치가 현재 선택되어있는 브랜치.
 
 + 브랜치 생성
+```  
 >branch [브랜치 이름]
 ex)branch pikachu1  
+```  
 :pikachu1이라는 브랜치가 만들어짐. git branch로 조회가능.
 
 + 브랜치 시점 변경
+```  
 >git checkout [브랜치 이름]  
 ex)git branch pikachu1  
+```  
 >pikachu1 브랜치로 현재 선택된 브랜치가 바뀜. Switched to branch 'pikachu1'이라고 나온다.  
 git branch를 통해 *가 pikachu1 에 붙어있는것을 확인할 수 있다.
 
 + 브랜치 합치기
+```  
 >git merge [브랜치 이름]  
 ex)git merge pikachu1  
+```  
 pikachu1브랜치의 모든 commit들이 'master 브랜치'에 합쳐진다.
 
 + 브랜치 삭제
+```  
 >git branch -d [브랜치 이름]  
 ex)git branch -d pikachu1  
+```  
 브랜치 삭제전, 다른 브랜치로 checkout하고 삭제할것. 필요없어진 브랜치는 이처럼 delete할 수 있다.  
 만약, 깃허브에 이 브랜치를 생성했다면 따로 삭제해주어야 한다.  
 
 + 깃허브 브랜치 삭제  
+```  
 >git push origin :[브랜치이름]  
 ex)git push origin :pikachu1  
+```  
 :깃허브의 pikachu1 브랜치가 삭제된다.   
 
 
 + 깃허브에 브랜치 만들기  
-step1)git checkout -b [브랜치명] 또는 git branch [브랜치명]  
+step1)
+
+```  
+git checkout -b [브랜치명] 또는 git branch [브랜치명]  
 ex1)git checkout -b bn01  
 ex2)git branch bn01  
+```  
 :checkout방식으로 만들면 생성과 동시에 시점이동이 된다.  
 깃에서 로컬 브랜치를 새로 만들어준다(이후에 깃허브에서 만들 브랜치명이 로컬 브랜치 이름을 따른다)  
   
-step2)git push [remote명] [브랜치명]  
+step2)
+
+``` 
+git push [remote명] [브랜치명]  
 ex)git push origin bn01  
+```  
 :현재 위치 origin의 remote 깃허브 주소에 bn01 브랜치가 추가된다.  
   
-step3)git branch --set-upstream-to [remote명]/[브랜치명]  
+step3)
+
+```
+git branch --set-upstream-to [remote명]/[브랜치명]  
 ex)git branch --set-upstream-to origin/bn01  
+```  
 :깃허브의 bn01브랜치에 로컬bn01를 연결한다(이제 bn01브랜치로 push하면 깃허브의 bn01브랜치로 업데이트된다).  
 
 + log를 더 편리하게 확인하는 방법  
+```  
 >gitk  
+```  
 UI가 있는 프로그램으로 log(commit 정보 등)를 확인할수있습니다.  
 commit된 내용들까지 확인가능.
 
 + 해당 디렉토리를 업로드할 깃허브 주소 연결  
+```  
 > git remote add [만들 remote 이름] [URL]  
 ex) git remote add upstream https://github.com/Test-Hoenir01/pjtlearn.git  
+```  
 +clone해온 디렉토리에서는 기본적으로 remote주소가 clone한 깃허브 주소로 연결되어있다. 추가도 가능(깃허브에서 따로 관리를 원한다면).  
 
 + 해당 디렉토리의 원격 연결정보 확인  
+```  
 > ex1)git remote  
 > ex2)git remote -v  
+```  
 : git remote -v는 연결주소까지 디테일하게 나온다.  
 아무것도 안나오면 remote정보가 없는 디렉토리다.  
 
 + 깃 파일 삭제(추천 방법)
+```  
 > git rm [파일명]  
 ex)git rm plist.txt  
+```  
 :실제 파일과 함께 Git관리에서 해당 파일을 삭제. 삭제된 파일은 staging영역으로 자동 add(삭제정보가 추가됨)된 상태(초록색으로 표시됨)가 됨.  
 commit을 추가적으로 진행해줘야 Git에서 완전히 삭제됩니다.  
 
 + 깃 파일 삭제2
+```  
 rm [파일명]  
 ex)rm hlist.txt  
+```  
 :이 커맨드는 git의 커맨드가 아닌 기본 command창의 커맨드.  
 삭제정보가 저장되려면 추가적으로 삭제된 파일을 add 및 commit 해줘야됩니다.  
 
@@ -115,35 +160,48 @@ ex)rm hlist.txt
 ## 그외 기본 커맨드
 
 + 메모장으로 파일 만들기 /수정하기 
+```  
 notepad [파일명]  
 ex)notepad test.txt  
+```  
 :메모장이 켜지며 파일을 만들겟냐는 알림창이 나오거나, 현재 디렉토리에 있는 test.txt파일을 열어줍니다.  
 수정한 뒤에 저장하고 닫으면 다시 Git으로 돌아옵니다.  
 *주의할점 : 이처럼 깃으로 메모장을 켜면 켜져있는동안에는 Git command가 딜레이됩니다.  
 메모장을 닫으면 다시 Git으로 돌아오기 때문에 밀려있던 Git command들이 차례대로 처리됩니다.
 
 + 디렉토리에 들어있는 파일들 조회
+```  
 dir  
 ls  
+```  
 :dir은 directory를 의미 / ls는 list를 의미  
 
 + 디렉토리를 만들기
+```  
 mkdir [디렉토리 이름]
 >ex) mkdir myfolder
+```  
 :해당 위치에서 myfolder라는 디렉토리를 만듬.  
 
 + 디렉토리로 이동
+```  
 + cd [디렉토리 이름]
 ex1)cd myfolder  
+```  
 :myfolder 디렉토리로 이동.
 
 + 상위 위치로 이동
-+ cd ..  
+
+``` 
+cd ..  
 ex)cd ..  
+```  
 :현 위치의 디렉토리에서 한 단계 상위 디렉토리로 이동 
 
 자동완성  
+```  
 + Tap  
+```  
 :Tap키를 누르면 키워드 자동완성.  
 
 ***
