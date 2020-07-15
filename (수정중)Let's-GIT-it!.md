@@ -440,7 +440,11 @@ git
 fork해서 가져간
 
 ### .gitignore파일 만들기
-```notepad .gitignore```
+```
+notepad .gitignore
+```
+파일 내용은 https://github.com/github/gitignore/blob/master/Java.gitignore 에 접속해 복붙해 넣고 저장한다.  
++추가적으로 파일확장자를 써줘도 된다. 여기에 쓰여진 형식파일은 push되지 않으니 공유를 염두해 주의해야한다.  
 
 ### .gitignore가 add되지 않을때  
 warning: LF will be replaced by CRLF in .gitignore.  
