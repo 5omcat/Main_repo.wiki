@@ -235,37 +235,24 @@ ex)cd ..
 ```
 git config --global user.name "Hoenir_Kim"  
 git config --global user.email "hoenir92@naver.com"  
-//일단 깃허브 계정을 연결해둡니다.  
-mkdir ttpjt01  
-//ttpjt01이라는 디렉토리 폴더를 만들어주고  
-cd ttpjt01  
-//ttpjt01 폴더로 이동시킵니다  
+//깃허브 계정을 연결. 
+
+
+mkdir myFolder  
+//myFolder라는 디렉토리를 만들어주고  
+cd myFolder  
+//방금 만든 myFolder 디렉토리로 이동한다  
 git clone https://github.com/Hoenir-Kim/pjtlearn.git  
-//내가 포크해둔 레파지토리를 clone해서 url을 위처럼 붙여넣습니다.  
-//그럼 이제
+//내가 포크해둔 레파지토리를 개인 repo에서 url을 clone해서 위처럼 코드에 넣는다.   
+//그럼 이제 myFolder에 repo 사본이 통째로 들어가 있다. pjtlearn 폴더가 생겨있음.  
+cd pjtlearn
+//클론해온 프로젝트 디렉토리로 이동한다.
+git status
+//하위 파일들도 들어와 있는 것을 확인할수있다.  
+
 
 ```
 
-### 코드 설명  
-git bash 프로그램을 켜면 커맨드 창이 하나 나온다.  
-최초 위치가 '~'로 잡혀있는데 이것은 C드라이브>Users>내가켜고있는Windows계정의 최상위 폴더.
-
-##repository생성
-
-+ 상태 확인
-+ 파일 추가
-+ 변경 내용 확정
-
-mkdir test_git
->>test_git이라는 디렉토리(폴더) 생성
-
-cd test_git
->>만들어진 test_git로 이동(cd=changeDirectory이다)
-
-dir
->>해당 위치에 무슨 파일들이 있는지 나옴
-
-해당 디렉토리에 파일을 생성한 뒤 
 git status
 >>해당 디렉토리에 변경사항 등을 알 수 있음
 빨간색으로 새로 생성한 파일이 뜬다
@@ -504,7 +491,13 @@ clone해서 가져온 모든 파일의 상태는 Tracked이고 unmodified.
 
 + add 및 commit은 파일의 위치나 상위 디렉토리에서 가능하다.  
 
-+ git init은 git으로부터 관리받도록 만든다. 주의할 것은 clone되어온 디렉토리(최상위 디렉토리에 자동으로 git init되어 있음 >> .git파일이 존재)에서 하위 폴더에 추가로 init하면 submodule로 인식된다는 것.  
++ ```git init```은 git으로부터 관리받도록 만든다. 주의할 것은 clone되어온 디렉토리(최상위 디렉토리에 자동으로 git init되어 있음 >> .git파일이 존재)에서 하위 폴더에 추가로 init하면 submodule로 인식된다는 것. repo를 분할해서 관리하는 복잡한 구조로 관리할 것이 아닌 이상 하위디렉토리에 init을 추가하지 말자.  
+
++ 수시로 ```git status```를 확인해보자. 빨간색으로 파일명이 표시되는 것은 staging 영역에 올라가지않은 untracted 파일. add해주면 초록색으로 표시된다. commit되면 status에 나타나지 않는다.  
+
++ --global은 설정을 하나의 프로젝트뿐만 아니라 전체에 적용되도록 한다.  
+
++  Git에서 폴더를 만들어서 뭔가를 넣고싶다면 ```mkdir [폴더명]``` 커맨드로 폴더를 만들수있다. 빈폴더는 add할수없다. 만든 폴더 안에 파일을 넣어주면 폴더도 통쨰로 add 가능하다. 방법 같음. ```git add [폴더명]``` 이렇게
 
 cd로 위치를 이동해서 원하는 위치에 clone하면 해당 위치(디렉토리)에 repo 사본이 생기고,  
 repo 사본은 자동 git init처리가 되어있습니다.(*cd로 들어온 현재 디렉토리는 init처리가 안된상태.git status 등 명령어 불가)  
