@@ -3,8 +3,9 @@
 
 # Distribute Version Control 'GIT'
 
-## ref. site is : (1~7강으로 구성)
-> https://www.youtube.com/watch?v=JZJQ4_8XoPM&t=7s
+## ref. site is :  
+> https://www.youtube.com/watch?v=JZJQ4_8XoPM&t=7s  
+> https://readystory.tistory.com/146?category=786243
 
 ## Git 기본 명령어(Command)
 
@@ -79,10 +80,24 @@ ex)cd ..
 ## 그냥 막 따라해보기
 
 ```
-git init
+git config --global user.name "Hoenir_Kim"  
+git config --global user.email "hoenir92@naver.com"  
+//일단 깃허브 계정을 연결해둡니다.  
+mkdir ttpjt01  
+//ttpjt01이라는 디렉토리 폴더를 만들어주고  
+cd ttpjt01  
+//ttpjt01 폴더로 이동시킵니다  
+git init  
+//해당 폴더를 git의 관리를 받도록 초기화해줍니다.  
+git clone https://github.com/Hoenir-Kim/pjtlearn.git  
+//내가 포크해둔 레파지토리를 clone해서 url을 위처럼 붙여넣습니다.  
+//그럼 이제
 
 ```
 
+### 코드 설명  
+git bash 프로그램을 켜면 커맨드 창이 하나 나온다.  
+최초 위치가 '~'로 잡혀있는데 이것은 C드라이브>Users>내가켜고있는Windows계정의 최상위 폴더.
 
 ##repository생성
 
