@@ -43,8 +43,20 @@ git commit
 + 연결된(remote) 깃허브로 파일 보냄
 ```  
 >git push [remote 이름] [브랜치 이름]  
-```  
+```
 
++ 깃허브 repo로부터 바뀐 내용만 로컬로 받기
+```  
+>git fetch [remote 이름] [브랜치 이름]  
+```
+> fetch는 로컬의 파일들이 바로 바뀌지 않는다. fetch_head라는 익명의 브랜치가 정보를 갖고 들어오기 때문에 checkout해서 열람만 할수도있고,  
+fetch_head브랜치를 merge시킬수도 있다.  
+  
++ 깃허브 repo를 로컬로 받아서 덮어쓰기
+```  
+>git pull [remote 이름] [브랜치 이름]  
+```
+> fetch와 다르게 곧바로 repo의 최신 파일들로 모두 덮어씌워진다.  
 
 + commit한 기록들을 조회
 ```  
@@ -272,7 +284,7 @@ git branch --set-upstream-to upstream/developer
 
 ```
 
-## Merge, 충돌 해결의 필요하다.  
+## Merge, 충돌 해결이 필요하다.  
 동시작업은 반드시 '동시성오류'를 수반한다. 병합의 이슈가 생긴다는 말로도 쓰인다. 잘 merge하는 방법, 처리 중요.
 
 ex)
@@ -287,58 +299,8 @@ conflicts(충돌) 내용과 함께 빨간색으로 both modified: 파일명이 �
 >>동시성오류 제거하고 병합작업 끝!  
 
 ===========================================
-깃허브
 
-네트워크를 통해 공유하는 모델의 필요성
-Distribute Version Control
-
-
-개인 repo를 만들어준다.
-
-readme.md는 소통으로 사용된다
-
-add gitignore
-소스관리에 필요없는 것들을 무시하는것
-실행파일 같은 것 등등?
-
-초록색 버튼 'clone or download'를 누르면
-주소를 복사할수있다. 이것을 복사하면 깃허브 'repo를' 똑같이
-로컬에 만들어내서 그곳에서 작업할 수 있다.
-
-명령창에서 cd .. 커맨드로 상위위치로 이동가능
-그리고 cd Documents 커맨드로 Documents로 이동
-
-git clone 뒤에 복사한 주소를 붙여넣고 엔터
-
-cd GitTest
->>복사된 repo로 들어가서.
-dir 커맨드를 치면 내용물을 볼수있다.
-
-notepad README.md
->>메모장으로 해당 파일을 열람
-
-해당 파일을 수정해보자.
-
-그리고 notepad hello.md 커맨드를 치면 메모장이 만들어진다
-내용을 만들어서 저장해보자.
-
-git status를 확인해보면
-수정된 것과
-만들어진 것 총 두개가 뜰것.
-git add * 커맨드로 두개를 한꺼번에 add할수있다
-그리고 commit해준다
-
-로컬에서만 commit 된 상태
-깃허브에 적용시키려면 git push 커맨드를 쳐준다
-
-아이디 인증창이 나올수있음.
->>인증해주면 push됨
-
-깃허브 repo에 가서 새로고침하면 push된 것이 repo에 적용되어 있다.
-
-
-==============================================
-#Pull request
+## Pull request
 
 clone
 >>remote repo의 내용을 로컬로 복제
@@ -346,7 +308,7 @@ push
 >>로컬저장소의 파일을 remote repo로 보냄
 pull(당기다)
 >>remote repo에 있는 내용을 가져옴
-fetch
+git fetch
 >>remote repo에서 변경된 내용만 가져옴
 
 
