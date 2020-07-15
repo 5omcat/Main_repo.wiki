@@ -260,127 +260,31 @@ cd pjtlearn
 git status
 //하위 파일들도 들어와 있는 것을 확인할수있다.  
 git checkout developer
-대개 developer브랜치로 개발한다.  이후 검증이 끝나면 master브랜치로 merge.  
+//대개 developer브랜치로 개발한다.  이후 검증이 끝나면 master브랜치로 merge.  
+//깃허브에 따로 분산 관리할 저장소를 하나 파준다. AwayFarm으로 만들었음.  
 git remote add upstream https://github.com/Hoenir-Kim/AwayFarm.git  
-upsteam이라는 이름으로 다른 저장소
-
+//upsteam이라는 이름으로 AwayFarm 저장소와 연결된 remote를 만든다.  
+git push upstream developer  
+//AwayFarm에 developer브랜치를 추가해줌.  
+git branch --set-upstream-to upstream/developer  
+//developer 브랜치와 upstream을 연결시켜줌.  
+//원격저장를 여러개 두어서 관리할 수도 있다.  
 
 ```
 
-git status
->>해당 디렉토리에 변경사항 등을 알 수 있음
-빨간색으로 새로 생성한 파일이 뜬다
->>빨간색으로 뜬것은 변경된 것이 아직 추가가 안됐다는 것을 나타냄.
+## Merge, 충돌 해결의 필요하다.  
+동시작업은 반드시 '동시성오류'를 수반한다. 병합의 이슈가 생긴다는 말로도 쓰인다. 잘 merge하는 방법, 처리 중요.
 
-git add test.txt
->>test.txt파일을 저장소에 추가
-
-아무반응 없으면 잘 추가된 것.
-에러가 없다는 것.
-
-git status
->>add 한 뒤 다시 status 명령을 해보면,
-초록색으로 파일이 뜬다. 추가가 된것을 의미
-
-git commit
->>확정할때 사용하는 명령어
-메시지 없이 commit 햇을때는 VIN이라는 편집기가 뜸
-메시지를 작성하고 
-ex) Add test.txt
-ESC를 눌러 커맨드에서 빠져나옴
-하단에 커서가 생기면 :wq 를 써주고 엔터
->>write & quit을 의미
-
->>하지만 이건 번거로워서 보통 git commit -m "messege" 이런식으로 씀
-
-commit이 다 됐으면 다시 git status 햇을떄
-nothing to commit. working tree clean이라고 나옴
-
-파일을 수정한 후에 git status 쳐보면
-빨간줄로 modified: 파일명이 나옴
-그럼 다시 git add를 해주면 status에
-초록색으로 modified:파일명이 나오고
-마찬가지로 수정이 끝났다면 commit해준다
-ex) git commit -m "Update test.txt"
-
-git log
->>commit한 기록들을 볼수있음
-지금까지 두번의 commit이 메시지, 날짜 정보와 함께 나옴
-
-해당 commit 지점으로 rollback도 가능하다 >> 나중에 공부
-
-
-
-
-
-
-#branch
-별 다른 설정 없이 할 경우, 기본적으로 master branch에서
-작업이 진행됨.
->>branch(가지)라는 뜻
-가장 기본이되는 메인 줄기에서 commit commit 등 작업하고 있엇음
-혼자 작업할때는 상관없지만, 동시 작업자 등이 있을땐 불편함이 있음
-
-가지치기 형식으로 master branch를 중심으로 가지(branch)들이 펼쳐짐
-각 브랜치에 소속된 여러개의 commit들이 생기게 되고
-브랜치가 괜찮은 것은 관리자가 master branch에 merge 결정을 하게됨
-
-git branch
->>master브랜치 옆에 *이 떠있는 것은 현재 선택된 브랜치를 의미
-
-git branch test1
->>test1이라는 브랜치를 만듬
-
-다시 git branch를 쳐보면
-test1이 추가된 것을 확인 가능
-
-git checkout test1
->>Switched to branch 'test1'이라고 나오면서 test1브랜치로 현재 선택된
-브랜치가 바뀜.
-git branch를 통해 *가 test1에 붙어있는것을 확인할 수 있다.
-
-다시 파일을 수정하고 add한뒤 commit을 해본다
->>test1브랜치의 해당 파일은 수정됐지만
-다시 master브랜치로 checkout한뒤 파일을 확인해보면 수정되지 않은것이
-확인된다.
-test1으로 따로 떨어져나와서 작업한 것이기 때문.
-
-master브랜치에 합치기 위해서는
-git merge test1 이라는 커맨드로
-test1브랜치를 master브랜치로 합친다.
-합쳐진 것을 확인한 뒤 필요없어진 test1 브랜치는
-git branch -d test1 커맨드로 test1브랜치를 delete할 수 있다.
-
-
-===========================
-동시작업은 반드시 동시성오류를 수반한다.
-병합의 이슈가 생긴다. 잘 merge하는 방법. 처리 중요.
-
-
-#Merge, 충돌 해결
-
-
-
-
- -m "Edit test.txt in Test Branch"
-
-branch를 새로 만들어 파일 A를 수정한다. add commit까지.
-master branch로 다시 넘어와 A를 수정한다. add commit까지.
-그리고 새로만든 branch를 merge한다. >> 동시성 오류 발생
-conflicts(충돌) 내용과 함께 빨간색으로 both modified: 파일명 이라고 뜸
+ex)
+> 완전히 같은 A파일을 가지고 있는 B,C브랜치가 있다. 
+> B branch로 파일 A를 수정한다. add commit까지.  
+> C branch로도 A를 다르게 수정한다. add commit까지.  
+> 그리고 C에 B branch를 merge한다. >> 동시성 오류 발생
+conflicts(충돌) 내용과 함께 빨간색으로 both modified: 파일명이 뜬다.  
 
 그럼 다시 해당 파일을 열어보면 <<HEAD >>>하는 형식으로 수정이 필요한
-부분을 표시해 주고 수정을 완료한뒤
-다시 git add 와 commit을 해준다.
->>병합작업 완료
-
-git log를 찍어보면 commit된 기록들이 나옴. master뿐만 아니라
-병합된 branch에서의 commit기록도 함께 나옴
-
-gitk 커맨드를 입력하면 UI가 있는 프로그램으로 확인가능하다.
-
-좌상단 브랜치를 눌러보면 우측 시간기록과 하단에 내용을 확인할수있다
-
+부분을 표시된 것을 볼수있다. 수정을 완료한뒤 git add 와 commit을 해준다.
+>>동시성오류 제거하고 병합작업 끝!  
 
 ===========================================
 깃허브
@@ -462,21 +366,7 @@ fork한 것을 clone해서 로컬 repo를 생성한뒤 작업을 하고 push해�
 reject도 가능
 
 
-fork하면 깃허브 개인 공간에 사본repo가 만들어진다
 
-경로설정 
-
-dir
-
-clone
-
-cd
-
-dir
-
-readme.md를 열어서 수정한 뒤 저장할때 주의사항
-다른이름으로 저장해서 인코딩을 ANSI에서 UTF-8로 바꿔줘야
-한글입출력에 문제가 없을 것이다.
 
 
 ## 개념 잡기!  
@@ -519,9 +409,17 @@ clone해서 가져온 모든 파일의 상태는 Tracked이고 unmodified.
 
 + 흔히 보이는 origin/master는 저장소명/브랜치명을 뜻한다. 
 
-통상적인 프로세스 구조는 깃허브 Main repo에 master,develop branch를 두고,  
-관리자 외에는 push권한을 모두 제한해둔다. >> fork와 pull request 이용  
-fork해서 가져간
++ 아무반응 없으면 잘 추가된 것. 에러가 없다는 것. 기분나빠하지말자  
+
++ git commit만 치고 메시지를 안쓰고 엔터쳣다면, VIN이라는 편집기가 뜸.
+윗 공간에 메시지를 작성하고 ex) Add test.txt ESC를 눌러 커맨드에서 빠져나옴. 하단에 커서가 생기면 :wq 를 써주고 엔터치면 다시 git command창으로 빠져나온다. 
+
++ readme.md를 열어서 수정한 뒤 저장할때 주의사항. 다른이름으로 저장해서 인코딩을 ANSI에서 UTF-8로 바꿔줘야 한글입출력에 문제가 없을 것.
+
++ git log를 찍어보면 commit된 기록들이 나옴. master뿐만 아니라 병합된 branch에서의 commit기록도 함께 나옴.  
+
++ gitk 커맨드를 입력하면 UI가 있는 프로그램으로 확인가능하다. 좌상단 브랜치를 눌러보면 우측 시간기록과 하단에 내용을 확인할수있다.  
+
 
 ### .gitignore파일 만들기
 ```
