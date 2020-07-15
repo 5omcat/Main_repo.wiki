@@ -50,7 +50,14 @@ pikachu1브랜치의 모든 commit들이 'master 브랜치'에 합쳐진다.
 + 브랜치 삭제
 >git branch -d [브랜치 이름]  
 ex)git branch -d pikachu1  
-필요없어진 브랜치는 delete할 수 있다.
+브랜치 삭제전, 다른 브랜치로 checkout하고 삭제할것. 필요없어진 브랜치는 이처럼 delete할 수 있다.  
+만약, 깃허브에 이 브랜치를 생성했다면 따로 삭제해주어야 한다.  
+
++ 깃허브 브랜치 삭제  
+>git push origin :[브랜치이름]  
+ex)git push origin :pikachu1  
+:깃허브의 pikachu1 브랜치가 삭제된다.   
+
 
 + 깃허브에 브랜치 만들기  
 step1)git checkout -b [브랜치명]  
