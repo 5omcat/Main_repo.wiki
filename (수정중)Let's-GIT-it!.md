@@ -330,7 +330,22 @@ readme.md를 열어서 수정한 뒤 저장할때 주의사항
 ## 개념 잡기!  
 
 ### Tracked / Untracked  
-``` >Working directory(깃이 관리하고 있는 디렉토리.git init 햇던 작업 디렉토리를 의미) ```
+```  
+>Working directory(깃이 관리하고 있는 디렉토리.git init 햇던 작업 디렉토리를 의미)  
+
+
+
+```
+working directory에 있는 파일들은 두 분류로 나뉩니다.
+#### Tracked / Untracked  
+'Tracked 파일'은 기존에 Git이 인지한 파일.  
+Git add로 Stage area로 보내져 Git이 인지하고 있는 파일이거나  
+기존에 Commit된 파일들을 의미.
+
+'Untracked 파일'은 워킹 디렉토리에 새롭게 만들어진 파일로  
+add되지도, 기존에 commit되지도 않은 파일.  
+즉, Git이 인지하지 못하고 있는(관리하지 않는)  파일입니다.  
+
 
 </body>
 </html>
