@@ -61,7 +61,7 @@ commit된 내용들까지 확인가능.
 그외 기본 커맨드
 
 *mkdir [디렉토리 이름]
-ex) mkdir myfolder
+>ex) mkdir myfolder
 :디렉토리를 만듬
 
 *cd [디렉토리 이름]
