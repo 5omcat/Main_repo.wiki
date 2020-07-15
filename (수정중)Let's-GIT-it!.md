@@ -441,11 +441,12 @@ fork해서 가져간
 
 
 ### .gitignore가 add되지 않을때  
-```
-warning: LF will be replaced by CRLF in .gitignore.
-The file will have its original line endings in your working directory
+warning: LF will be replaced by CRLF in .gitignore.  
+The file will have its original line endings in your working directory  
+> 줄바꿈 문자열 인식에 대한 에러다.
 //이같은 메시지가 뜨면 아래와 같이 처리해주면 된다.  
-> git config --global core.autocrlf true  
+``` 
+git config --global core.autocrlf true  
 ```
 
 ### 기본 메시지 정복  
