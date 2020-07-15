@@ -6,7 +6,7 @@
 ## ref. site is : (1~7강으로 구성)
 > https://www.youtube.com/watch?v=JZJQ4_8XoPM&t=7s
 
-# Git 기본 명령어(Command)
+## Git 기본 명령어(Command)
 
 + 저장소 생성 :
 >git init
@@ -58,7 +58,7 @@ commit된 내용들까지 확인가능.
 
  
 ***
-그외 기본 커맨드
+## 그외 기본 커맨드
 
 + 디렉토리를 만들기
 mkdir [디렉토리 이름]
