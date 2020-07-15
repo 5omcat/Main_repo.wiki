@@ -66,10 +66,21 @@ git remote -v
 :아무것도 안나오면 연결정보가 없는 디렉토리입니다.  
 
 + 깃 파일 삭제  
+git rm [파일명]  
+ex)git rm plist.txt  
+:실제 파일과 함께 Git관리에서 해당 파일을 삭제합니다.
+
++ 깃 파일 삭제2
+rm [파일명]  
+ex)rm hlist.txt  
+:이 커맨드는 git의 커맨드가 아닌 기본 command창의 커맨드입니다. hlist.txt파일이 지워지지만,  
+Git에 파일이 삭제됐음을 따로 인지시켜줘야합니다. 따로 삭제된 파일을 add 및 commit 해주면됩니다.
+
+
++ 깃 파일 삭제  
 git rm --cached [파일명]  
 ex)git rm --cached test.md  
 :로컬저장소에 실제 파일은 삭제하지 않은채로 Git에서만 파일을 삭제합니다. Untracked상태의 파일이 됩니다.  
-
 
 
 ***
