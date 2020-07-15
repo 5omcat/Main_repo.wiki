@@ -52,6 +52,20 @@ pikachu1브랜치의 모든 commit들이 'master 브랜치'에 합쳐진다.
 ex)git branch -d pikachu1  
 필요없어진 브랜치는 delete할 수 있다.
 
+
++ 깃허브에 브랜치 만들기  
+step1)git checkout -b [브랜치명]  
+ex)git checkout -b bn01  
+:깃에서 로컬 브랜치를 새로 만들어준다(깃허브에서 만들 브랜치명이 된다)  
+  
+step2)git push origin [브랜치명]  
+ex)git push origin bn01  
+:현재 위치 origin의 remote 깃허브 주소에 bn01 브랜치가 추가된다.  
+  
+step3)git branch --set-upstream-to origin/[브랜치명]  
+ex)git branch --set-upstream-to origin/bn01  
+:깃허브의 bn01브랜치에 로컬bn01를 연결한다.  
+
 + log를 더 편리하게 확인하는 방법
 >gitk  
 UI가 있는 프로그램으로 log(commit 정보 등)를 확인할수있습니다.  
@@ -90,6 +104,9 @@ staging되어 있으나(삭제나 수정됐나는 정보를 갖지 않고) commi
 만약 *로 commit할 것이 많지만 제외해야할 대상(아직 업로드하지 않을 파일)이 있는 경우 잠시 빼고 commit하고싶을때 쓰면되나 싶긴 합니다.  
 이처럼 특이상황이 아닌 경우에야 그냥 이 방법은 안쓰는게 정신건강에 이로울것 같습니다.  
 
+
++ 폴더 추가  
+폴더는 기본적으로 로컬에서 생성해서 
 ```
 
 ```
