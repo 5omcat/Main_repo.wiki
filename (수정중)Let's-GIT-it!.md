@@ -1,6 +1,8 @@
 <html>
 <body>
 
+# Distribute Version Control 'GIT'
+
 ## ref. site is : (1~7강으로 구성)
 > https://www.youtube.com/watch?v=JZJQ4_8XoPM&t=7s
 
@@ -69,11 +71,10 @@ ex1)cd myfolder
 ex2)cd ..
 :현 위치의 디렉토리에서 한 단계 상위 디렉토리로 이동 
 
-*
-
-
 ***
-***
+
+##무작정 순서대로 따라해보기
+
 ##repository생성
 
 #상태 확인
