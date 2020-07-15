@@ -417,6 +417,16 @@ push할 대상이 속한 디렉토리로 들어가서 push해야함. remote가 b
 git remote -v 커맨드를 쳐봣을때 현재 디렉토리의 remote 연결정보가 나오는데, 안나오면 없는것.  
 해당 디렉토리를 push하고 싶다면, remote 연결을 추가해줘야함.  
 git 
+
+### 기본 메시지 정복  
+```  
+Everything up-to-date  
+//추가로 업데이트할 것이 없다는 의미  
+ 
+nothing to commit, working tree clean  
+commit할 것이 없다는 의미.  
+
+```
 </body>
 </html>
 ***
