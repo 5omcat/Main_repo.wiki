@@ -445,10 +445,8 @@ fork해서 가져간
 warning: LF will be replaced by CRLF in .gitignore.
 The file will have its original line endings in your working directory
 //이같은 메시지가 뜨면 아래와 같이 처리해주면 된다.  
->git config --global core.autocrlf true  
+> git config --global core.autocrlf true  
 ```
- 
-git config --global core.autocrlf true
 
 ### 기본 메시지 정복  
 ```  
