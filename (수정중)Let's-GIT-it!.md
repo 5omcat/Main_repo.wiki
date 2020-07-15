@@ -231,6 +231,12 @@ ex)cd ..
 ***
 
 ## 무작정 따라해보기
+준비된 셋팅 : 먼저 깃허브 프로젝트 원본 페이지에 master브랜치와 develop브랜치를 셋팅해준다.  
+push(merge)권한은 관리자 1인만 갖고 나머지 팀원은 fork 및 pull request를 이용한다.  
+
+
+각 팀원은 깃허브의 팀 페이지에 접속해 프로젝트 메인 repo에 master브랜치와 develop브랜치를 만들어준다.  
+메인 repo
 
 ```
 git config --global user.name "Hoenir_Kim"  
@@ -249,7 +255,7 @@ cd pjtlearn
 //클론해온 프로젝트 디렉토리로 이동한다.
 git status
 //하위 파일들도 들어와 있는 것을 확인할수있다.  
-
+git 
 
 ```
 
@@ -497,19 +503,13 @@ clone해서 가져온 모든 파일의 상태는 Tracked이고 unmodified.
 
 + --global은 설정을 하나의 프로젝트뿐만 아니라 전체에 적용되도록 한다.  
 
-+  Git에서 폴더를 만들어서 뭔가를 넣고싶다면 ```mkdir [폴더명]``` 커맨드로 폴더를 만들수있다. 빈폴더는 add할수없다. 만든 폴더 안에 파일을 넣어주면 폴더도 통쨰로 add 가능하다. 방법 같음. ```git add [폴더명]``` 이렇게
++  Git에서 폴더를 만들어서 뭔가를 넣고싶다면 ```mkdir [폴더명]``` 커맨드로 폴더를 만들수있다. 빈폴더는 add할수없다. 만든 폴더 안에 파일을 넣어주면 폴더도 통쨰로 add 가능하다. 방법 같음. ```git add [폴더명]``` 이렇게. 폴더를 add나 commit을 하면 해당 폴더의 파일요소들이 하나 하나 add나 commit된다.   
 
-cd로 위치를 이동해서 원하는 위치에 clone하면 해당 위치(디렉토리)에 repo 사본이 생기고,  
-repo 사본은 자동 git init처리가 되어있습니다.(*cd로 들어온 현재 디렉토리는 init처리가 안된상태.git status 등 명령어 불가)  
-(즉, repo 사본 디렉토리에 들어가서 git status 등이 가능). git init처리가 안된 아무폴더에나 clone 받을 수 있다는 말도 됩니다.  
++ 프로젝트 디렉토리(하위 디렉토리 포함)에서만 git 명령어가 작동한다(git init이 적용되어있기떄문).  
 
-git add 또는 commit은 commit할 대상파일이 들어있는 디렉토리로 접속(cd)해야 가능합니다.
++ 최초에 clone해서 repo 사본을 가져왔다면, 기본 remote(원격 저장소)가 origin이라는 이름으로 clone url로 설정되있다.  
 
-push할 때, git clone으로 repo 사본을 가져왔다면 자동으로 remote주소가 가져온주소로 연결이 되어있음.  
-push할 대상이 속한 디렉토리로 들어가서 push해야함. remote가 branch 기준으로 잡혀있는것이 아니라 repo 디렉토리를 기준으로 한다.  
-git remote -v 커맨드를 쳐봣을때 현재 디렉토리의 remote 연결정보가 나오는데, 안나오면 없는것.  
-해당 디렉토리를 push하고 싶다면, remote 연결을 추가해줘야함.  
-git 
+
 
 통상적인 프로세스 구조는 깃허브 Main repo에 master,develop branch를 두고,  
 관리자 외에는 push권한을 모두 제한해둔다. >> fork와 pull request 이용  
