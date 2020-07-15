@@ -7,18 +7,19 @@
 # Git 기본 명령어(Command)
 
 저장소 생성 :
->>git init>>
+>>git init
 
 저장소에 파일 추가 :
 >>git add <filename>
+
+***
 
 저장소에 변경 내용 반영 :
 >>git commit
 
 저장소 상태 확인 :
 >>git status
-
-
+--------------------------------------------
 
 ##repository생성
 
@@ -248,3 +249,4 @@ readme.md를 열어서 수정한 뒤 저장할때 주의사항
 한글입출력에 문제가 없을 것이다.
 </body>
 </html>
+***
