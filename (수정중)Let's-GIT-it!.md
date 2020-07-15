@@ -1,5 +1,9 @@
 <html>
 <body>
+
+ref. site is : (1~7강으로 구성)
+https://www.youtube.com/watch?v=JZJQ4_8XoPM&t=7s
+
 Git 기본 명령어
 
 저장소 생성
