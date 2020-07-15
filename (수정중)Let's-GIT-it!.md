@@ -439,6 +439,8 @@ git
 관리자 외에는 push권한을 모두 제한해둔다. >> fork와 pull request 이용  
 fork해서 가져간
 
+### .gitignore파일 만들기
+```notepad .gitignore```
 
 ### .gitignore가 add되지 않을때  
 warning: LF will be replaced by CRLF in .gitignore.  
