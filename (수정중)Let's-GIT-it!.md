@@ -7,7 +7,7 @@
 # Git 기본 명령어(Command)
 
 저장소 생성 :
-<git init>
+<<git init>>
 
 저장소에 파일 추가 :
 >>git add <filename>
