@@ -68,20 +68,21 @@ git remote -v
 + 깃 파일 삭제  
 git rm [파일명]  
 ex)git rm plist.txt  
-:실제 파일과 함께 Git관리에서 해당 파일을 삭제. 삭제된 파일은 staging영역으로 add(삭제정보가 추가됨)된 상태로 commit을 추가적으로 해줘야 Git에서 완전 삭제됩니다.  
+:실제 파일과 함께 Git관리에서 해당 파일을 삭제. 삭제된 파일은 staging영역으로 add(삭제정보가 추가됨)된 상태가 됨. commit을 추가적으로 해줘야 Git에서 완전 삭제됩니다.  
 
 + 깃 파일 삭제2
 rm [파일명]  
 ex)rm hlist.txt  
-:이 커맨드는 git의 커맨드가 아닌 기본 command창의 커맨드입니다. hlist.txt파일이 지워지지만,  
+:이 커맨드는 git의 커맨드가 아닌 기본 command창의 커맨드. hlist.txt파일이 지워지지만,  
 Git에 파일이 삭제됐음을 따로 인지시켜줘야합니다. 따로 삭제된 파일을 add 및 commit 해주면됩니다.
 
 
-+ 깃 파일 삭제  
++ 파일 깃 관리에서만 제거하기  
 git rm --cached [파일명]  
 ex)git rm --cached test.md  
 :로컬저장소에 실제 파일은 삭제하지 않은채로 Git에서만 파일을 삭제합니다. Untracked상태의 파일이 됩니다.  
-따로 add이나 commit을 안해도 처리가 완료됩니다.  
+그러나 삭제가 commit된 상태도 아닌채로, untracked 상태가 되므로 그대로 삭제정보가 commit되지도 않는 이상한 상태가 됩니다.  
+다시 add해 파일은 다시 add  
 
 ***
 ## 그외 기본 커맨드
