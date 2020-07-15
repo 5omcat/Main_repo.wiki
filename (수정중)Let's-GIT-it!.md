@@ -368,6 +368,11 @@ repo 사본은 자동 git init처리가 되어있습니다.(*cd로 들어온 현
 
 git add 또는 commit은 commit할 대상파일이 들어있는 디렉토리로 접속(cd)해야 가능합니다.
 
+push할 때, git clone으로 repo 사본을 가져왔다면 자동으로 remote주소가 가져온주소로 연결이 되어있음.  
+push할 대상이 속한 디렉토리로 들어가서 push해야함. remote가 branch 기준으로 잡혀있는것이 아니라 repo 디렉토리를 기준으로 한다.  
+git remote -v 커맨드를 쳐봣을때 현재 디렉토리의 remote 연결정보가 나오는데, 안나오면 없는것.  
+
+
 </body>
 </html>
 ***
