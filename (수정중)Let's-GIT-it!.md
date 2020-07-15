@@ -6,19 +6,22 @@
 
 # Git 기본 명령어(Command)
 
-저장소 생성 : 
-git init
+저장소 생성 :
+>>git init
 
 저장소에 파일 추가 :
-git add <filename>
+>>git add <filename>
 
 저장소에 변경 내용 반영 :
-git commit
+>>git commit
 
 저장소 상태 확인 :
-git status
+>>git status
 
-#repository생성
+
+
+##repository생성
+
 #상태 확인
 #파일 추가
 #변경 내용 확정
