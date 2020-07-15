@@ -1,10 +1,15 @@
 <html>
 <body>
 
+
 # Distribute Version Control 'GIT'
+
 ## ref. site is :  
 > https://www.youtube.com/watch?v=JZJQ4_8XoPM&t=7s  
 > https://readystory.tistory.com/146?category=786243
+
+
+
 
 ## Git 기본 명령어(Command)
 
@@ -14,6 +19,8 @@ git init
 ```  
 :아무곳에나 init을 해줘선 안된다. submodule로 인식되기 때문.  
 clone으로 최상위 폴더가 자동 init되어 있다면 이 명령어는 잘안쓰게된다.  
+
+
 
 + 저장소에 파일 추가 :
 ```  
@@ -151,11 +158,6 @@ ex)rm hlist.txt
 삭제정보가 저장되려면 추가적으로 삭제된 파일을 add 및 commit 해줘야됩니다.  
 
 
-
-
-```
-
-```
 ***
 ## 그외 기본 커맨드
 
