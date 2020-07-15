@@ -54,10 +54,24 @@ ex)git branch -d pikachu1
 
 + log를 더 편리하게 확인하는 방법
 >gitk  
-UI가 있는 프로그램으로 log(commit 정보 등)를 확인할수있다.  
+UI가 있는 프로그램으로 log(commit 정보 등)를 확인할수있습니다.  
 commit된 내용들까지 확인가능.
 
- 
++ 해당 디렉토리를 업로드할 깃허브 주소 연결  
+ex) git remote add upstream https://github.com/Test-Hoenir01/pjtlearn.git  
++clone해온 디렉토리에서는 기본적으로 remote주소가 clone한 깃허브 주소로 연결되어있다. 추가도 가능(깃허브에서 따로 관리를 원한다면).  
+
++ 해당 디렉토리의 원격 연결정보 확인  
+git remote -v  
+:아무것도 안나오면 연결정보가 없는 디렉토리입니다.  
+
++ 깃 파일 삭제  
+git rm --cached [파일명]  
+ex)git rm --cached test.md  
+:로컬저장소에 실제 파일은 삭제하지 않은채로 Git에서만 파일을 삭제합니다. Untracked상태의 파일이 됩니다.  
+
+
+
 ***
 ## 그외 기본 커맨드
 
@@ -371,8 +385,8 @@ git add 또는 commit은 commit할 대상파일이 들어있는 디렉토리로 
 push할 때, git clone으로 repo 사본을 가져왔다면 자동으로 remote주소가 가져온주소로 연결이 되어있음.  
 push할 대상이 속한 디렉토리로 들어가서 push해야함. remote가 branch 기준으로 잡혀있는것이 아니라 repo 디렉토리를 기준으로 한다.  
 git remote -v 커맨드를 쳐봣을때 현재 디렉토리의 remote 연결정보가 나오는데, 안나오면 없는것.  
-
-
+해당 디렉토리를 push하고 싶다면, remote 연결을 추가해줘야함.  
+git 
 </body>
 </html>
 ***
