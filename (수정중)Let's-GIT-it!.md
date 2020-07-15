@@ -439,6 +439,17 @@ git
 관리자 외에는 push권한을 모두 제한해둔다. >> fork와 pull request 이용  
 fork해서 가져간
 
+
+### .gitignore가 add되지 않을때  
+```
+warning: LF will be replaced by CRLF in .gitignore.
+The file will have its original line endings in your working directory
+//이같은 메시지가 뜨면 아래와 같이 처리해주면 된다.  
+>git config --global core.autocrlf true  
+```
+ 
+git config --global core.autocrlf true
+
 ### 기본 메시지 정복  
 ```  
 Everything up-to-date  
