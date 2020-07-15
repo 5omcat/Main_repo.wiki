@@ -78,6 +78,10 @@ ex)cd ..
 
 ## 그냥 막 따라해보기
 
+```
+git init
+
+```
 
 
 ##repository생성
