@@ -60,33 +60,38 @@ ex)git push origin :pikachu1
 
 
 + 깃허브에 브랜치 만들기  
-step1)git checkout -b [브랜치명]  
+step1)git checkout -b [브랜치명] 또는 git branch [브랜치명]  
 ex)git checkout -b bn01  
-:깃에서 로컬 브랜치를 새로 만들어준다(깃허브에서 만들 브랜치명이 된다)  
+ex2)git branch bn01  
+:checkout방식으로 만들면 생성과 동시에 시점이동이 된다.  
+깃에서 로컬 브랜치를 새로 만들어준다(이후에 깃허브에서 만들 브랜치명이 로컬 브랜치 이름을 따른다)  
   
-step2)git push origin [브랜치명]  
+step2)git push [remote명] [브랜치명]  
 ex)git push origin bn01  
 :현재 위치 origin의 remote 깃허브 주소에 bn01 브랜치가 추가된다.  
   
-step3)git branch --set-upstream-to origin/[브랜치명]  
+step3)git branch --set-upstream-to [remote명]/[브랜치명]  
 ex)git branch --set-upstream-to origin/bn01  
 :깃허브의 bn01브랜치에 로컬bn01를 연결한다(이제 bn01브랜치로 push하면 깃허브의 bn01브랜치로 업데이트된다).  
 
-+ log를 더 편리하게 확인하는 방법
++ log를 더 편리하게 확인하는 방법  
 >gitk  
 UI가 있는 프로그램으로 log(commit 정보 등)를 확인할수있습니다.  
 commit된 내용들까지 확인가능.
 
 + 해당 디렉토리를 업로드할 깃허브 주소 연결  
+> git remote add [만들 remote 이름] [URL]  
 ex) git remote add upstream https://github.com/Test-Hoenir01/pjtlearn.git  
 +clone해온 디렉토리에서는 기본적으로 remote주소가 clone한 깃허브 주소로 연결되어있다. 추가도 가능(깃허브에서 따로 관리를 원한다면).  
 
 + 해당 디렉토리의 원격 연결정보 확인  
-git remote -v  
-:아무것도 안나오면 연결정보가 없는 디렉토리입니다.  
+> ex1)git remote  
+> ex2)git remote -v  
+: git remote -v는 연결주소까지 디테일하게 나온다.  
+아무것도 안나오면 remote정보가 없는 디렉토리다.  
 
 + 깃 파일 삭제  
-git rm [파일명]  
+> git rm [파일명]  
 ex)git rm plist.txt  
 :실제 파일과 함께 Git관리에서 해당 파일을 삭제. 삭제된 파일은 staging영역으로 자동 add(삭제정보가 추가됨)된 상태(초록색으로 표시됨)가 됨.  
 commit을 추가적으로 진행해줘야 Git에서 완전히 삭제됩니다.  
@@ -97,7 +102,7 @@ ex)rm hlist.txt
 :이 커맨드는 git의 커맨드가 아닌 기본 command창의 커맨드.  
 삭제정보가 저장되려면 추가적으로 삭제된 파일을 add 및 commit 해줘야됩니다.  
 
-+ 파일 깃 관리에서만 제거하기(그냥 쓰지맙시다)  
++ 파일을 깃 관리에서만 제거하기(그냥 쓰지맙시다)  
 git rm --cached [파일명]  
 ex)git rm --cached test.md  
 :로컬저장소에 실제 파일은 삭제하지 않은채로 Git에서만 파일을 삭제합니다. Untracked상태의 파일이 됩니다.  
