@@ -325,6 +325,13 @@ dir
 readme.md를 열어서 수정한 뒤 저장할때 주의사항
 다른이름으로 저장해서 인코딩을 ANSI에서 UTF-8로 바꿔줘야
 한글입출력에 문제가 없을 것이다.
+
+
+## 개념 잡기!  
+
+### Tracked / Untracked  
+''' >Working directory(깃이 관리하고 있는 디렉토리.git init 햇던 작업 디렉토리를 의미) '''
+
 </body>
 </html>
 ***
