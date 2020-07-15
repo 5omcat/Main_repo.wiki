@@ -52,7 +52,6 @@ pikachu1브랜치의 모든 commit들이 'master 브랜치'에 합쳐진다.
 ex)git branch -d pikachu1  
 필요없어진 브랜치는 delete할 수 있다.
 
-
 + 깃허브에 브랜치 만들기  
 step1)git checkout -b [브랜치명]  
 ex)git checkout -b bn01  
@@ -64,7 +63,7 @@ ex)git push origin bn01
   
 step3)git branch --set-upstream-to origin/[브랜치명]  
 ex)git branch --set-upstream-to origin/bn01  
-:깃허브의 bn01브랜치에 로컬bn01를 연결한다.  
+:깃허브의 bn01브랜치에 로컬bn01를 연결한다(이제 bn01브랜치로 push하면 깃허브의 bn01브랜치로 업데이트된다).  
 
 + log를 더 편리하게 확인하는 방법
 >gitk  
