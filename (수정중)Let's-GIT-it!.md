@@ -190,6 +190,12 @@ ls
 > dir은 directory를 의미 / ls는 list를 의미  
 
 
++ 숨김처리된 파일까지 모두 조회
+```
+ls -a
+```
+
+
 + 디렉토리를 만들기
 ```  
 mkdir [디렉토리 이름]
@@ -474,14 +480,10 @@ readme.md를 열어서 수정한 뒤 저장할때 주의사항
 
 ## 개념 잡기!  
 
-### Tracked / Untracked  
-```  
->Working directory(깃이 관리하고 있는 디렉토리.git init 햇던 작업 디렉토리를 의미)  
+### Tracked / Untracked 
+Working directory(깃이 관리하고 있는 디렉토리.git init 햇던 작업 디렉토리를 의미)  
 
-
-
-```
-working directory에 있는 파일들은 두 분류로 나뉩니다.
+working directory에 있는 파일들은 두 분류로 나뉜다.
 #### Tracked / Untracked  
 'Tracked 파일'은 기존에 Git이 인지한 파일.  
 Git add로 Stage area로 보내져 Git이 인지하고 있는 파일이거나  
@@ -489,16 +491,20 @@ Git add로 Stage area로 보내져 Git이 인지하고 있는 파일이거나
 
 'Untracked 파일'은 워킹 디렉토리에 새롭게 만들어진 파일로  
 add되지도, 기존에 commit되지도 않은 파일.  
-즉, Git이 인지하지 못하고 있는(관리하지 않는)  파일입니다.  
+즉, Git이 인지하지 못하고 있는(관리하지 않는)  파일.  
 
-clone해서 가져온 모든 파일의 상태는 Tracked이고 unmodified 입니다.
+clone해서 가져온 모든 파일의 상태는 Tracked이고 unmodified.
 
 
-### 아무말  
+### 아무말이나 그냥 틀어  
 
-일단 파일명을 한글로 하면 안됨.  파일을 저장할때 utf-8로 인코딩처리해도 파일 인식할 때 파일명 자체에서 외계어를 만나게됩니다.  
++ 일단 파일명을 한글로 하면 안됨. 파일을 저장할때 utf-8로 인코딩처리해도 파일 인식할 때 파일명 자체에서 외계어를 만나게된다.  
 
-branch는 global이다.  
++ branch는 global이다.
+
++ add 및 commit은 파일의 위치나 상위 디렉토리에서 가능하다.  
+
++ git init은 git으로부터 관리받도록 만든다. 주의할 것은 clone되어온 디렉토리(최상위 디렉토리에 자동으로 git init되어 있음 >> .git파일이 존재)에서 하위 폴더에 추가로 init하면 submodule로 인식된다는 것.  
 
 cd로 위치를 이동해서 원하는 위치에 clone하면 해당 위치(디렉토리)에 repo 사본이 생기고,  
 repo 사본은 자동 git init처리가 되어있습니다.(*cd로 들어온 현재 디렉토리는 init처리가 안된상태.git status 등 명령어 불가)  
