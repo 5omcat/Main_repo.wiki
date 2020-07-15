@@ -2,43 +2,59 @@
 <body>
 
 ## ref. site is : (1~7강으로 구성)
->> https://www.youtube.com/watch?v=JZJQ4_8XoPM&t=7s
+> https://www.youtube.com/watch?v=JZJQ4_8XoPM&t=7s
 
 # Git 기본 명령어(Command)
 
 저장소 생성 :
->>git init
+>git init
 
 저장소에 파일 추가 :
->>git add <filename>
+>git add <filename>
 
 저장소에 변경 내용 반영 :
->>git commit
+>git commit
 
 저장소 상태 확인 :
->>git status
+>git status
 
 연결된(remote) 깃허브로 파일 보냄
->>git push
+>git push
 
 commit한 기록들을 조회
->>git log
+>git log
 
 브랜치 조회
->>git branch
+>git branch
 :*가 붙은 브랜치가 현재 선택되어있는 브랜치.
 
 브랜치 생성
->>branch [브랜치 이름]
+>branch [브랜치 이름]
 ex)branch pikachu1
 :pikachu1이라는 브랜치가 만들어짐. git branch로 조회가능.
 
 브랜치 시점 변경
->>git checkout
+>git checkout [브랜치 이름]
 ex)git branch pikachu1
->>pikachu1 브랜치로 현재 선택된 브랜치가 바뀜. Switched to branch 'pikachu1'이라고 나온다.
+>pikachu1 브랜치로 현재 선택된 브랜치가 바뀜. Switched to branch 'pikachu1'이라고 나온다.
 git branch를 통해 *가 pikachu1 에 붙어있는것을 확인할 수 있다.
 
+브랜치 합치기
+>git merge [브랜치 이름]
+ex)git merge pikachu1
+pikachu1브랜치의 모든 commit들이 'master 브랜치'에 합쳐진다.
+
+브랜치 삭제
+>git branch -d [브랜치 이름]
+ex)git branch -d pikachu1
+필요없어진 브랜치는 delete할 수 있다.
+
+log를 더 편리하게 확인하는 방법
+>gitk
+UI가 있는 프로그램으로 log(commit 정보 등)를 확인할수있다.
+commit된 내용들까지 확인가능.
+
+ 
 ***
 그외 기본 커맨드
 
