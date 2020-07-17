@@ -300,12 +300,14 @@ conflicts(충돌) 내용과 함께 빨간색으로 both modified: 파일명이 �
 -m 메시지 없이 ```git commit```만으로 진행될수있다. 버그인거같기도함.
 동시성오류 제거하고 병합작업 끝!  
 
+
 ex2) 원격 주소에 바뀐 내용이 업데이트 된 상태에서 push를 하려니 reject 오류가 나오는 경우.  
 일단 ```git fetch [remote명] [브랜치명]```으로 fetch정보를 받아온다.  
 그러면 FETCH_HEAD라는 깃허브에서 내려온 정보를 가진 익명 브랜치가 주어진다.  
 ```git checkout FETCH_HEAD```로 들어가서 ```git log```나 ```gitk``` 커맨드로 바뀐내용을 확인한다.  
 다시 연결된 브랜치로 checkout하고나서 ```git merge FETCH_HEAD```해준다. 완료되면 현재 브랜치에 수동 병합처리를 유도하는 표시가 들어간다.  
-status로 변경된 부분을 확인하고 add & commit해준다. 그리고 해당 파일들을 열어 수정해준다. 그리고 최종 수정한 내용을 add & commit해준다. 
+status로 변경된 부분을 확인하고 add & commit해준다. 그리고 해당 파일들을 열어 수정해준다. 그리고 최종 수정한 내용을 add & commit해준다.   
+
 ===========================================
 
 ## Pull request
