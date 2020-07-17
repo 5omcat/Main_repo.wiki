@@ -298,7 +298,7 @@ conflicts(충돌) 내용과 함께 빨간색으로 both modified: 파일명이 �
 부분을 표시된 것을 볼수있다. 수정을 완료한뒤 git add 와 commit을 해준다.
 > fatal: cannot do a partial commit during a merge.이라는 메시지가 뜨면서 commit이 안된다면,  
 -m 메시지 없이 ```git commit```만으로 진행될수있다. 버그인거같기도함.
->>동시성오류 제거하고 병합작업 끝!  
+동시성오류 제거하고 병합작업 끝!  
 
 ex2) 원격 주소에 바뀐 내용이 업데이트 된 상태에서 push를 하려니 reject 오류가 나오는 경우.  
 일단 ```git fetch [remote명] [브랜치명]```으로 fetch정보를 받아온다.  
